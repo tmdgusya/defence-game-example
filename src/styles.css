@@ -1,0 +1,37 @@
+:root {
+  color: #f4ecd8;
+  background:
+    radial-gradient(circle at top, #23557d 0%, #133149 45%, #09151f 100%);
+  font-family: "Trebuchet MS", "Verdana", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+#app {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 4px solid #e2c47a;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
