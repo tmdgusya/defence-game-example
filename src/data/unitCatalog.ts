@@ -13,7 +13,7 @@ export const defenderCatalog: Record<DefenderKind, DefenderStats> = {
     damage: 14,
     range: 126,
     attackCooldownMs: 850,
-    scale: 1.05,
+    scale: 0.35,
   },
   "pirate-captain-fire": {
     kind: "pirate-captain-fire",
@@ -24,7 +24,7 @@ export const defenderCatalog: Record<DefenderKind, DefenderStats> = {
     damage: 18,
     range: 138,
     attackCooldownMs: 980,
-    scale: 1.08,
+    scale: 0.38,
   },
   "pirate-heavy-fire": {
     kind: "pirate-heavy-fire",
@@ -35,7 +35,7 @@ export const defenderCatalog: Record<DefenderKind, DefenderStats> = {
     damage: 16,
     range: 118,
     attackCooldownMs: 760,
-    scale: 1.05,
+    scale: 0.35,
   },
   "pirate-mage-fire": {
     kind: "pirate-mage-fire",
@@ -46,7 +46,7 @@ export const defenderCatalog: Record<DefenderKind, DefenderStats> = {
     damage: 22,
     range: 154,
     attackCooldownMs: 1200,
-    scale: 1.02,
+    scale: 0.34,
   },
   "pirate-siege-fire": {
     kind: "pirate-siege-fire",
@@ -57,7 +57,7 @@ export const defenderCatalog: Record<DefenderKind, DefenderStats> = {
     damage: 34,
     range: 176,
     attackCooldownMs: 1650,
-    scale: 1.08,
+    scale: 0.40,
   },
 };
 
@@ -70,7 +70,7 @@ export const enemyCatalog: Record<EnemyKind, EnemyStats> = {
     hp: 44,
     speed: 52,
     reward: 2,
-    scale: 0.92,
+    scale: 0.30,
     originY: 0.92,
   },
   "navy-scout-walk": {
@@ -81,7 +81,7 @@ export const enemyCatalog: Record<EnemyKind, EnemyStats> = {
     hp: 34,
     speed: 78,
     reward: 2,
-    scale: 0.92,
+    scale: 0.28,
     originY: 0.92,
   },
   "navy-heavy-walk": {
@@ -92,7 +92,7 @@ export const enemyCatalog: Record<EnemyKind, EnemyStats> = {
     hp: 84,
     speed: 38,
     reward: 4,
-    scale: 0.94,
+    scale: 0.32,
     originY: 0.92,
   },
   "navy-officer-walk": {
@@ -103,7 +103,7 @@ export const enemyCatalog: Record<EnemyKind, EnemyStats> = {
     hp: 72,
     speed: 48,
     reward: 5,
-    scale: 0.94,
+    scale: 0.32,
     originY: 0.92,
   },
   "navy-admiral-walk": {
@@ -114,7 +114,7 @@ export const enemyCatalog: Record<EnemyKind, EnemyStats> = {
     hp: 120,
     speed: 44,
     reward: 8,
-    scale: 0.98,
+    scale: 0.36,
     originY: 0.92,
   },
 };

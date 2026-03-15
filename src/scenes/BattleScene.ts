@@ -8,7 +8,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from "../game/config";
 import type { BattleStatus, DefenderKind, EnemyInstance, PlacedDefender, SlotState, WaveSpawn } from "../game/types";
 
 const PANEL_HEIGHT = 90;
-const SLOT_RADIUS = 16;
+const SLOT_RADIUS = 10;
 
 export class BattleScene extends Phaser.Scene {
   private gold = startingGold;
@@ -152,7 +152,7 @@ export class BattleScene extends Phaser.Scene {
       rect.on("pointerdown", () => this.toggleDefenderSelection(kind));
 
       const sprite = this.add.sprite(20, 26, stats.textureKey, 0);
-      sprite.setScale(0.34);
+      sprite.setScale(0.22);
       sprite.setOrigin(0.5, 0.9);
       sprite.play(stats.animationKey);
 
@@ -297,8 +297,8 @@ export class BattleScene extends Phaser.Scene {
     sprite.setDepth(18);
     sprite.play(stats.animationKey);
 
-    const healthBarBg = this.add.rectangle(spawnPoint.x, spawnPoint.y - 36, 30, 5, 0x1b1b1b, 0.9).setDepth(19);
-    const healthBarFill = this.add.rectangle(spawnPoint.x - 15, spawnPoint.y - 36, 30, 5, 0x78e08f, 1)
+    const healthBarBg = this.add.rectangle(spawnPoint.x, spawnPoint.y - 22, 20, 3, 0x1b1b1b, 0.9).setDepth(19);
+    const healthBarFill = this.add.rectangle(spawnPoint.x - 10, spawnPoint.y - 22, 20, 3, 0x78e08f, 1)
       .setOrigin(0, 0.5)
       .setDepth(20);
 
@@ -357,8 +357,8 @@ export class BattleScene extends Phaser.Scene {
       const x = Phaser.Math.Linear(current.x, next.x, enemy.segmentProgress);
       const y = Phaser.Math.Linear(current.y, next.y, enemy.segmentProgress);
       enemy.sprite.setPosition(x, y);
-      enemy.healthBarBg.setPosition(x, y - 36);
-      enemy.healthBarFill.setPosition(x - 15, y - 36);
+      enemy.healthBarBg.setPosition(x, y - 22);
+      enemy.healthBarFill.setPosition(x - 10, y - 22);
     }
 
     this.enemies = this.enemies.filter((enemy) => enemy.alive);
@@ -367,7 +367,7 @@ export class BattleScene extends Phaser.Scene {
   private updateHealthBars() {
     for (const enemy of this.enemies) {
       const ratio = Phaser.Math.Clamp(enemy.hp / enemy.maxHp, 0, 1);
-      enemy.healthBarFill.width = 30 * ratio;
+      enemy.healthBarFill.width = 20 * ratio;
       enemy.healthBarFill.fillColor = ratio > 0.5 ? 0x78e08f : ratio > 0.25 ? 0xf6b93b : 0xeb4d4b;
     }
   }
@@ -417,8 +417,8 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private fireAtTarget(defender: PlacedDefender, enemy: EnemyInstance) {
-    const beam = this.add.line(0, 0, defender.sprite.x, defender.sprite.y - 10, enemy.sprite.x, enemy.sprite.y - 18, 0xfff2a8, 0.9);
-    beam.setLineWidth(2, 2);
+    const beam = this.add.line(0, 0, defender.sprite.x, defender.sprite.y - 6, enemy.sprite.x, enemy.sprite.y - 10, 0xfff2a8, 0.9);
+    beam.setLineWidth(1.5, 1.5);
     beam.setDepth(17);
 
     this.tweens.add({
