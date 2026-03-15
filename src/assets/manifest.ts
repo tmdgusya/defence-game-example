@@ -8,7 +8,8 @@ export type UnitAsset = {
   frameHeight: number;
 };
 
-const assetPath = (relativePath: string) =>   new URL(relativePath, import.meta.env.BASE_URL).toString();
+const assetPath = (relativePath: string) =>
+  `${import.meta.env.BASE_URL}${relativePath}`;
 
 export const mapAsset = {
   key: "map-pirate-defense-large",
